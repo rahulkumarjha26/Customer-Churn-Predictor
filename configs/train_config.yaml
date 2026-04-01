@@ -1,0 +1,26 @@
+data:
+  raw_path: "data/raw/churn_data.csv"
+  processed_dir: "data/processed/"
+  test_size: 0.2
+  random_state: 42
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+
+mlflow:
+  experiment_name: "churn-prediction"
+  tracking_uri: "mlruns"
+
+deployment:
+  model_dir: "models/"
+  api_port: 8000

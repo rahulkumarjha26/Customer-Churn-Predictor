@@ -1,0 +1,32 @@
+stages:
+  generate_data:
+    cmd: python src/data/generate_data.py
+    deps:
+      - src/data/generate_data.py
+    outs:
+      - data/raw/churn_data.csv
+
+  process_data:
+    cmd: python -c "from src.data.data_processor import DataProcessor; import yaml; config=yaml.safe_load(open('configs/train_config.yaml')); p=DataProcessor(config); p.run_pipeline('data/raw/churn_data.csv', 'data/processed/')"
+    deps:
+      - data/raw/churn_data.csv
+      - configs/train_config.yaml
+      - src/data/data_processor.py
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - data/processed/encoder.pkl
+
+  train_model:
+    cmd: python src/pipeline/train_pipeline.py
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - configs/train_config.yaml
+      - src/pipeline/train_pipeline.py
+    outs:
+      - models/best_model.pkl

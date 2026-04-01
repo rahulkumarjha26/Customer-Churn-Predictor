@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+streamlit
+pandas
+scikit-learn
+xgboost
+mlflow
+dvc
+pytest
+pytest-cov
+pydantic
+requests
+seaborn
